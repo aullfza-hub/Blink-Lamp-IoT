@@ -1,6 +1,9 @@
 # ESP32 Smart LED Control & Environmental Monitoring
 
 An IoT-based system for remote LED control and environmental monitoring using ESP32, DHT22, and Blynk IoT.
+## Wokwi Circuit
+
+![Wokwi Circuit](Images/Wokwi-circuit.png)
 
 ## 1. Project Overview
 
