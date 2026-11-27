@@ -1,6 +1,6 @@
-#define BLYNK_TEMPLATE_ID "TMPL6koFg6KRE"
+#define BLYNK_TEMPLATE_ID 
 #define BLYNK_TEMPLATE_NAME "Blink lamp"
-#define BLYNK_AUTH_TOKEN "PShoawQgrLdHAHStITNCbOpqjd1aiW9S"
+#define BLYNK_AUTH_TOKEN
 #define BLYNK_PRINT Serial
 
 #include <WiFi.h>
