@@ -3,10 +3,7 @@
 An IoT-based system for remote LED control and environmental monitoring using ESP32, DHT22, and Blynk IoT.
 ## Wokwi Circuit
 
-![Wokwi Circuit](Images/Wokwi-circuit.png)
-[Wokwi Circuit](https://github.com/aullfza-hub/Blink-Lamp-IoT/blob/main/Images/Wokwi-circuit.png)
-
-## 1. Project Overview
+## 1. Project Overview 
 
 This project implements an Internet of Things (IoT) system that enables users to remotely control multiple LEDs and monitor environmental conditions through the Blynk IoT platform.
 
