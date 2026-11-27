@@ -4,6 +4,7 @@ An IoT-based system for remote LED control and environmental monitoring using ES
 ## Wokwi Circuit
 
 ![Wokwi Circuit](Images/Wokwi-circuit.png)
+[Wokwi Circuit](https://github.com/aullfza-hub/Blink-Lamp-IoT/blob/main/Images/Wokwi-circuit.png)
 
 ## 1. Project Overview
 
