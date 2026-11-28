@@ -2,5 +2,4 @@
 # See https://docs.wokwi.com/guides/libraries
 
 Blynk
-DHT sensor library
-DHT sensor library for ESPx
+DHTesp
