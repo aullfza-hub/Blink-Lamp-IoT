@@ -1,48 +1,60 @@
 # ESP32 Smart LED Control & Environmental Monitoring
 
-An IoT-based project for remote LED control and real-time environmental monitoring using ESP32, DHT22, and Blynk IoT Cloud.
+An IoT-based project using ESP32 to control four LEDs remotely through the Blynk IoT platform while monitoring environmental temperature and humidity using a DHT22 sensor.
 
 ## Project Overview
 
-Blink Lamp IoT integrates an ESP32 microcontroller with a DHT22 temperature and humidity sensor and four LEDs. The project was developed and tested in the Wokwi ESP32 simulator and connected to Blynk IoT Cloud.
+This project demonstrates the implementation of an Internet of Things (IoT) system using an ESP32 microcontroller. The system integrates remote LED control and real-time environmental monitoring through the Blynk IoT Cloud platform.
 
-The system supports two-way communication:
-- **Remote control:** Four LEDs can be switched ON/OFF from the Blynk dashboard.
-- **Environmental monitoring:** ESP32 reads temperature and humidity from the DHT22 and sends the measurements to Blynk Cloud for display.
+Users can independently turn four LEDs ON or OFF through a Blynk dashboard. At the same time, the DHT22 sensor measures temperature and humidity, then sends the readings to the dashboard through an internet connection.
 
-**Wokwi simulation:** [Open Blink Lamp IoT](https://wokwi.com/projects/481853004417061889)
+The project was developed and simulated using Wokwi.
+
+## Project Simulation
+
+**Wokwi Simulation:**  
+[Open Blink Lamp Project](https://wokwi.com/projects/481853004417061889)
 
 ## Project Documentation
 
-### Wokwi Circuit
-![Wokwi ESP32 circuit](Images/Wokwi%20circuit.png)
+### 1. Wokwi Circuit
 
-### Blynk IoT Dashboard
-![Blynk IoT dashboard](Images/Blynk%20Dashboard.png)
+![Wokwi Circuit](Images/Wokwi%20circuit.png)
 
-### ESP32 Serial Monitor
-![ESP32 Serial Monitor](Images/Serial%20Monitor.png)
+The circuit consists of an ESP32, a DHT22 temperature and humidity sensor, four LEDs, and four 220Ω current-limiting resistors.
+
+### 2. Blynk IoT Dashboard
+
+![Blynk Dashboard](Images/Blynk%20Dashboard.png)
+
+The dashboard provides four independent switches to control the LEDs and displays real-time temperature and humidity readings.
+
+### 3. Serial Monitor
+
+![Serial Monitor](Images/Serial%20Monitor.png)
+
+The Serial Monitor displays connection information and sensor readings during system operation.
 
 ## Features
 
-- Remote ON/OFF control for four LEDs.
-- Real-time temperature monitoring.
-- Real-time humidity monitoring.
-- ESP32 Wi-Fi connectivity.
-- Two-way communication between ESP32 and Blynk IoT Cloud.
-- Sensor data visualization through the Blynk dashboard.
+- **Remote LED Control:** Independently control four LEDs through the Blynk IoT dashboard.
+- **Temperature Monitoring:** Measure environmental temperature using a DHT22 sensor.
+- **Humidity Monitoring:** Measure relative humidity using a DHT22 sensor.
+- **Real-Time Data Transmission:** Send sensor readings to Blynk IoT Cloud through Wi-Fi.
+- **IoT Connectivity:** Establish communication between ESP32 and the Blynk Cloud platform.
 
 ## Hardware Components
 
 | Component | Quantity | Function |
 |---|---:|---|
-| ESP32 DevKitC V4 | 1 | Main microcontroller |
-| DHT22 | 1 | Temperature and humidity measurement |
-| Red LED | 1 | Digital output |
-| Yellow LED | 1 | Digital output |
-| Green LED | 1 | Digital output |
-| Blue LED | 1 | Digital output |
-| Resistors | 4 | LED current limiting |
+| ESP32 DevKit V4 | 1 | Main microcontroller |
+| DHT22 Sensor | 1 | Temperature and humidity measurement |
+| Red LED | 1 | Output indicator |
+| Yellow LED | 1 | Output indicator |
+| Green LED | 1 | Output indicator |
+| Blue LED | 1 | Output indicator |
+| 220Ω Resistor | 4 | LED current limiting |
+| Jumper Wires | As needed | Electrical connections |
 
 ## Pin Configuration
 
@@ -54,17 +66,20 @@ The system supports two-way communication:
 | Green LED | GPIO 14 |
 | Blue LED | GPIO 12 |
 
-## Software & Technologies
+Each LED is connected in series with a 220Ω resistor to limit current.
 
-- C++ (Arduino Framework)
-- ESP32
-- Wokwi Simulator
-- Blynk IoT Cloud
-- Wi-Fi communication
-- DHTesp library
-- Blynk library
+## Software and Technologies
+
+- **Arduino IDE / C++** – Embedded programming
+- **Wokwi** – ESP32 circuit simulation
+- **Blynk IoT** – Cloud platform and remote monitoring
+- **Wi-Fi** – Wireless communication
+- **DHTesp Library** – DHT22 sensor interface
+- **Blynk Library** – ESP32 and Blynk Cloud integration
 
 ## Blynk Datastream Configuration
+
+The project uses six virtual datastreams to exchange information between ESP32 and Blynk IoT Cloud.
 
 | Virtual Pin | Datastream | Data Type | Function |
 |---|---|---|---|
@@ -72,48 +87,65 @@ The system supports two-way communication:
 | V1 | Yellow LED | Integer | Yellow LED control |
 | V2 | Green LED | Integer | Green LED control |
 | V3 | Blue LED | Integer | Blue LED control |
-| V4 | Temperature | Double | Temperature monitoring |
-| V5 | Humidity | Double | Humidity monitoring |
+| V4 | Temperature | Double | Temperature data |
+| V5 | Humidity | Double | Humidity data |
+
+LED control uses integer values:
+- `0` = OFF
+- `1` = ON
+
+Temperature and humidity values are transmitted periodically to the Blynk dashboard.
 
 ## System Workflow
 
-1. ESP32 connects to the Wokwi virtual Wi-Fi network.
-2. ESP32 establishes a connection to Blynk IoT Cloud.
-3. DHT22 measures temperature and humidity.
-4. ESP32 reads the sensor values.
-5. Sensor readings are transmitted to Blynk Cloud through virtual pins V4 and V5.
-6. The Blynk dashboard displays the environmental measurements.
-7. Users control the four LEDs through virtual pins V0–V3.
-8. ESP32 receives the commands and updates the corresponding GPIO outputs.
+1. ESP32 connects to the Wi-Fi network.
+2. ESP32 establishes a connection with Blynk IoT Cloud.
+3. The user operates the LED switches through the Blynk dashboard.
+4. Blynk sends control commands to ESP32 through virtual pins V0–V3.
+5. ESP32 processes the commands and controls the corresponding LEDs.
+6. DHT22 measures temperature and humidity.
+7. ESP32 reads the sensor data and transmits it to Blynk through V4 and V5.
+8. The dashboard displays the latest sensor readings.
 
 ## Communication Architecture
 
-**Control path:** Blynk Dashboard → Blynk Cloud → ESP32 → LED outputs
+The system uses two-way communication between ESP32 and Blynk IoT Cloud.
 
-**Monitoring path:** DHT22 → ESP32 → Blynk Cloud → Blynk Dashboard
+**Control Data Flow:**
 
-## Testing & Results
+Blynk Dashboard → Blynk Cloud → Wi-Fi → ESP32 → LEDs
 
-The project was tested using the Wokwi simulator and Blynk IoT dashboard.
+**Sensor Data Flow:**
 
-| Test | Expected Result | Status |
+DHT22 → ESP32 → Wi-Fi → Blynk Cloud → Dashboard
+
+## Testing and Results
+
+The system was tested through Wokwi simulation and the Blynk IoT dashboard.
+
+| Test Scenario | Expected Result | Status |
 |---|---|---|
-| ESP32 Wi-Fi connection | ESP32 connects to Wokwi Wi-Fi | Passed |
-| Blynk Cloud connection | Device shows online status | Passed |
-| Remote LED control | LEDs respond to dashboard switches | Passed |
-| Temperature monitoring | Temperature data appears on dashboard | Passed |
-| Humidity monitoring | Humidity data appears on dashboard | Passed |
-| Sensor data update | Dashboard values follow changes to the DHT22 settings | Passed |
+| ESP32 Wi-Fi connection | ESP32 connects to Wi-Fi | Successful |
+| Blynk Cloud connection | ESP32 connects to Blynk Cloud | Successful |
+| Red LED control | LED responds to dashboard switch | Successful |
+| Yellow LED control | LED responds to dashboard switch | Successful |
+| Green LED control | LED responds to dashboard switch | Successful |
+| Blue LED control | LED responds to dashboard switch | Successful |
+| Temperature monitoring | Temperature appears on dashboard | Successful |
+| Humidity monitoring | Humidity appears on dashboard | Successful |
+
+All implemented features were tested successfully in the simulation environment.
 
 ## Project Structure
 
 ```text
 Blink-Lamp-IoT/
+│
 ├── Images/
 │   ├── Blynk Dashboard.png
 │   ├── Serial Monitor.png
 │   └── Wokwi circuit.png
-├── Wokwi circuit.png
+│
 ├── diagram.json
 ├── libraries.txt
 ├── sketch.ino
@@ -121,30 +153,40 @@ Blink-Lamp-IoT/
 └── README.md
 ```
 
-## How to Run
+## How to Run the Project
 
-1. Open the [Wokwi project](https://wokwi.com/projects/481853004417061889).
-2. Open the Blynk Template and device configuration.
-3. Set your own Blynk Template ID, Template Name, and Auth Token in `sketch.ino`.
-4. Confirm that the Blynk datastreams match the virtual pins listed above.
-5. Start the Wokwi simulation.
-6. Open the Blynk dashboard to control the LEDs and monitor temperature and humidity.
+1. Open the [Wokwi Simulation](https://wokwi.com/projects/481853004417061889).
+2. Open the `sketch.ino` file.
+3. Configure the Blynk credentials:
+   - `BLYNK_TEMPLATE_ID`
+   - `BLYNK_TEMPLATE_NAME`
+   - `BLYNK_AUTH_TOKEN`
+4. Configure the Blynk datastreams according to the table above.
+5. Start the simulation.
+6. Open the Blynk IoT dashboard.
+7. Test the four LED switches and monitor temperature and humidity readings.
 
-**Security note:** The public source code must use placeholder credentials. Never commit your personal Blynk Auth Token or other private credentials to a public GitHub repository.
+**Important:** Use your own Blynk credentials. Do not publish your actual Auth Token, Template ID, or other private credentials in a public repository.
 
 ## Skills Demonstrated
 
+- ESP32 Microcontroller Programming
+- Embedded Systems
 - Internet of Things (IoT)
-- ESP32 programming
-- Embedded systems
-- Sensor integration
-- Wi-Fi connectivity
-- Blynk IoT Cloud integration
-- Hardware simulation using Wokwi
-- Real-time data monitoring
+- Sensor Integration
+- Digital Input and Output Control
+- Wi-Fi Communication
+- Cloud-Based Monitoring
+- Blynk IoT Platform
+- Circuit Simulation and Testing
 
 ## Author
 
-**Faiza Aulia Supriatna**
+**Faiza Aulia Supriatna**  
+Electrical Engineering
 
-Electrical Engineering Graduate | IoT & Embedded Systems Enthusiast
+GitHub: [@aullfza-hub](https://github.com/aullfza-hub)
+
+---
+
+*This project was developed as a practical implementation of ESP32-based IoT systems, combining remote device control and environmental monitoring through cloud connectivity.*
