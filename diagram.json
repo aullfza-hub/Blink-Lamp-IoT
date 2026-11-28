@@ -17,27 +17,27 @@
       "id": "led2",
       "top": 44.4,
       "left": -101.8,
-      "attrs": { "color": "green" }
+      "attrs": { "color": "yellow" }
     },
     {
       "type": "wokwi-led",
       "id": "led3",
       "top": 92.4,
       "left": -101.8,
-      "attrs": { "color": "magenta" }
+      "attrs": { "color": "green" }
     },
     {
       "type": "wokwi-led",
       "id": "led4",
       "top": 140.4,
       "left": -101.8,
-      "attrs": { "color": "cyan" }
+      "attrs": { "color": "blue" }
     }
   ],
   "connections": [
     [ "esp:TX", "$serialMonitor:RX", "", [] ],
     [ "esp:RX", "$serialMonitor:TX", "", [] ],
-    [ "dht1:VCC", "esp:VN", "red", [ "v0", "h-57.6", "v-96", "h-134.4", "v76.8" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v0", "h-57.6", "v-96", "h-134.4", "v76.8" ] ],
     [ "esp:15", "dht1:SDA", "green", [ "v-9.6", "h91.24" ] ],
     [ "esp:GND.3", "dht1:GND", "black", [ "h110.44" ] ],
     [ "esp:26", "led1:A", "green", [ "h-43.01", "v-76.8" ] ],
